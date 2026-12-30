@@ -1,0 +1,397 @@
+﻿<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#040818" />
+  <title>Đêm Giao Thừa 2027 · Gala TikTok</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@300;400;500;600;700&family=Noto+Serif:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap"
+    rel="stylesheet"
+  />
+
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Outer Stage Wrapper (exact 9:16 TikTok vertical frame or Fullscreen) -->
+  <div id="tiktok-stage" class="tiktok-stage">
+    <canvas id="stage-canvas" aria-label="Đêm Giao Thừa 2027 với cực quang, đường chân trời thành phố, pháo hoa bờ sông và quả cầu pha lê 3D"></canvas>
+    <div class="vignette" aria-hidden="true"></div>
+
+    <!-- Modern Art-Deco Gala Framing Layer (pointer-events: none) -->
+    <div class="decor-layer" aria-hidden="true">
+      <svg width="0" height="0" style="position:absolute">
+        <defs>
+          <linearGradient id="galaGold" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#fff5d2" />
+            <stop offset="50%" stop-color="#f5d27a" />
+            <stop offset="100%" stop-color="#5ce8ff" />
+          </linearGradient>
+          <linearGradient id="galaCyan" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0%" stop-color="#5ce8ff" />
+            <stop offset="50%" stop-color="#f8dc94" />
+            <stop offset="100%" stop-color="#ff6ec7" />
+          </linearGradient>
+          <g id="deco-bracket">
+            <path d="M2 44 L2 2 L44 2" stroke="url(#galaGold)" stroke-width="1.8" fill="none" />
+            <path d="M9 28 L9 9 L28 9" stroke="rgba(92,232,255,0.52)" stroke-width="1" fill="none" />
+            <polygon points="14,14 17,11 20,14 17,17" fill="#ffeeb8" />
+            <circle cx="44" cy="2" r="2" fill="#5ce8ff" />
+            <circle cx="2" cy="44" r="2" fill="#f8dc94" />
+          </g>
+        </defs>
+      </svg>
+
+      <!-- Top Champagne-Cyan Starlight Arc & Hanging Star Garland -->
+      <svg class="star-garland" viewBox="0 0 1000 84" preserveAspectRatio="xMidYMin slice" fill="none">
+        <path d="M-10 8 Q180 56 360 12 Q500 44 640 12 Q820 56 1010 8" stroke="rgba(248,220,148,0.42)" stroke-width="1.2" />
+        <path d="M-10 4 Q260 36 500 8 Q740 36 1010 4" stroke="rgba(92,232,255,0.34)" stroke-width="0.9" />
+        <!-- Hanging geometric diamond stars -->
+        <g class="sg-stars">
+          <line x1="88" y1="26" x2="88" y2="54" stroke="rgba(248,220,148,0.35)" stroke-width="0.9" />
+          <polygon class="tw st-a" points="88,48 92,55 99,55 93,59 88,66 83,59 77,55 84,55" fill="#ffeeb8" />
+
+          <line x1="196" y1="30" x2="196" y2="48" stroke="rgba(92,232,255,0.36)" stroke-width="0.9" />
+          <polygon class="tw st-b" points="196,44 199,49 204,49 200,52 196,57 192,52 188,49 193,49" fill="#5ce8ff" />
+
+          <line x1="304" y1="20" x2="304" y2="46" stroke="rgba(255,110,199,0.34)" stroke-width="0.8" />
+          <polygon class="tw st-c" points="304,42 307,46 311,46 308,49 304,54 300,49 297,46 301,46" fill="#ff9ee0" />
+
+          <line x1="422" y1="24" x2="422" y2="40" stroke="rgba(248,220,148,0.34)" stroke-width="0.8" />
+          <circle class="tw st-a" cx="422" cy="41" r="2.8" fill="#ffeeb8" />
+
+          <line x1="578" y1="24" x2="578" y2="40" stroke="rgba(92,232,255,0.34)" stroke-width="0.8" />
+          <circle class="tw st-b" cx="578" cy="41" r="2.8" fill="#5ce8ff" />
+
+          <line x1="696" y1="20" x2="696" y2="46" stroke="rgba(248,220,148,0.36)" stroke-width="0.8" />
+          <polygon class="tw st-c" points="696,42 699,46 703,46 700,49 696,54 692,49 689,46 693,46" fill="#ffeeb8" />
+
+          <line x1="804" y1="30" x2="804" y2="48" stroke="rgba(255,110,199,0.36)" stroke-width="0.9" />
+          <polygon class="tw st-a" points="804,44 807,49 812,49 808,52 804,57 800,52 796,49 801,49" fill="#ff8bd4" />
+
+          <line x1="912" y1="26" x2="912" y2="54" stroke="rgba(92,232,255,0.38)" stroke-width="0.9" />
+          <polygon class="tw st-b" points="912,48 916,55 923,55 917,59 912,66 907,59 901,55 908,55" fill="#5ce8ff" />
+
+          <!-- Garland bokeh dots -->
+          <circle class="tw st-b" cx="142" cy="30" r="3" fill="#ffeeb8" />
+          <circle class="tw st-c" cx="250" cy="28" r="2.6" fill="#5ce8ff" />
+          <circle class="tw st-a" cx="358" cy="16" r="2.8" fill="#fff4cf" />
+          <circle class="tw st-c" cx="500" cy="28" r="3.2" fill="#5ce8ff" />
+          <circle class="tw st-a" cx="642" cy="16" r="2.8" fill="#ff9ee0" />
+          <circle class="tw st-b" cx="750" cy="28" r="2.6" fill="#ffeeb8" />
+          <circle class="tw st-c" cx="858" cy="30" r="3" fill="#5ce8ff" />
+        </g>
+      </svg>
+
+      <!-- 4 Minimalist Art-Deco Corner Brackets -->
+      <svg class="deco-corner tl" viewBox="0 0 50 50"><use href="#deco-bracket" /></svg>
+      <svg class="deco-corner tr" viewBox="0 0 50 50"><use href="#deco-bracket" transform="translate(50,0) scale(-1,1)" /></svg>
+      <svg class="deco-corner bl" viewBox="0 0 50 50"><use href="#deco-bracket" transform="translate(0,50) scale(1,-1)" /></svg>
+      <svg class="deco-corner br" viewBox="0 0 50 50"><use href="#deco-bracket" transform="translate(50,50) scale(-1,-1)" /></svg>
+
+      <!-- Subtle Broadcast Live HUD Stamp (visible only during playback) -->
+      <div class="live-stamp">
+        <span class="live-dot"></span>
+        <span>LIVE · 01.01.<span data-bind="year">2027</span></span>
+      </div>
+    </div>
+
+    <!-- Discreet Mini Control Bar (auto-hides during playback; hover top-right to reveal) -->
+    <div id="mini-bar-zone" class="mini-bar-zone">
+      <div class="mini-bar">
+        <button id="mini-ratio" class="mini-btn" type="button" title="Đổi khung 9:16 / Toàn màn hình">9:16</button>
+        <button id="mini-sound" class="mini-btn" type="button" title="Bật / tắt nhạc Gala">🔊</button>
+        <button id="mini-replay" class="mini-btn" type="button" title="Phát lại từ đầu (phím R)">↻</button>
+      </div>
+    </div>
+
+    <!-- Top-Center Chapter Pill -->
+    <div id="act-badge" class="act-badge" aria-live="polite">
+      <span id="act-badge-num" class="act-badge-num">01 / 08</span>
+      <span class="act-badge-sep" aria-hidden="true">·</span>
+      <span id="act-badge-label" class="act-badge-label">Đếm ngược cuối năm</span>
+    </div>
+
+    <!-- Pre-Roll Studio Screen -->
+    <section id="preroll" class="preroll" aria-label="Bắt đầu Đêm Giao Thừa 2027">
+      <div class="preroll-card">
+        <div class="emblem-halo" aria-hidden="true">
+          <div class="preroll-emblem">
+            <span class="emblem-top">NYE</span>
+            <span class="emblem-year" data-bind="year">2027</span>
+          </div>
+        </div>
+
+        <div class="date-pill">01 · 01 · <span data-bind="year">2027</span> · NEW YEAR GALA</div>
+        <h1 class="preroll-title">Chào Năm Mới <span data-bind="year">2027</span></h1>
+
+        <div class="gala-divider" aria-hidden="true">
+          <span class="gd-line"></span>
+          <span class="gd-star">✦</span>
+          <span class="gd-line"></span>
+        </div>
+
+        <p class="preroll-sub">8 tiết mục Đêm Giao Thừa · 54 giây tự chạy · Đồng hồ đếm ngược, pháo hoa bờ sông, quả cầu 3D, sâm-panh, vòng quay &amp; vé 2027</p>
+
+        <div class="preroll-toggles">
+          <button id="toggle-ratio" class="toggle-pill" type="button">
+            <span id="ratio-label">📱 Khung dọc 9:16 TikTok</span>
+          </button>
+          <button id="toggle-sound" class="toggle-pill active" type="button">
+            <span id="sound-toggle-label">🔊 Nhạc Gala: Bật</span>
+          </button>
+        </div>
+
+        <button id="btn-play" class="play-btn" type="button">
+          <span>▶ Bắt đầu trình diễn</span>
+        </button>
+        <p class="preroll-tip">Bản quay TikTok độc lập phong cách Midnight Gala. Khi phát toàn bộ nút tự ẩn — nhấn <strong>R</strong> để phát lại.</p>
+      </div>
+    </section>
+
+    <!-- ACT 1: Glowing Orbital Midnight Countdown Clock -->
+    <section id="act-clock" class="act-overlay" aria-label="Tiết mục 1: Đồng hồ đếm ngược cuối năm">
+      <div class="clock-wrap">
+        <svg id="clock-svg" viewBox="0 0 220 220" fill="none">
+          <defs>
+            <linearGradient id="clkArcGrad" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#5ce8ff" />
+              <stop offset="50%" stop-color="#f8dc94" />
+              <stop offset="100%" stop-color="#ff6ec7" />
+            </linearGradient>
+          </defs>
+          <circle cx="110" cy="110" r="96" stroke="rgba(92,232,255,0.18)" stroke-width="1.5" />
+          <circle cx="110" cy="110" r="88" stroke="rgba(248,220,148,0.16)" stroke-width="1" stroke-dasharray="3 6" />
+          <!-- Progress arc updated dynamically by JS -->
+          <circle
+            id="clock-arc"
+            cx="110" cy="110" r="96"
+            stroke="url(#clkArcGrad)"
+            stroke-width="4.5"
+            stroke-linecap="round"
+            stroke-dasharray="603.19"
+            stroke-dashoffset="603.19"
+            transform="rotate(-90 110 110)"
+          />
+          <g id="clock-ticks"></g>
+        </svg>
+        <div class="clock-center">
+          <span id="clock-date" class="clock-date">31 · 12 · 2026</span>
+          <span id="clock-time" class="clock-time">23:59:55</span>
+          <span class="clock-zone">GMT+7 · VIỆT NAM</span>
+        </div>
+      </div>
+      <p id="clock-status" class="act-sub-pill">Những giây cuối cùng của năm 2026...</p>
+    </section>
+
+    <!-- ACT 2: Kinetic Year Flip 2026 -> 2027 -->
+    <section id="act-transition" class="act-overlay" aria-label="Tiết mục 2: Chuyển giao 2026 sang 2027">
+      <div id="year-flip" class="year-flip">
+        <span class="yf-old">2026</span>
+        <span class="yf-kicker">HAPPY NEW YEAR</span>
+        <div class="yf-new" data-bind="year">2027</div>
+        <p class="yf-sub">CHÀO ĐÓN CHƯƠNG MỚI ✨</p>
+      </div>
+    </section>
+
+    <!-- ACT 3 & ACT 4: Neon-Champagne Hero Banner -->
+    <div id="hero-ribbon" class="hero-ribbon" aria-live="polite">
+      <span class="rb-star" aria-hidden="true">✦</span>
+      <span id="hero-ribbon-text" class="ribbon-text">HAPPY NEW YEAR 2027 · BỨT PHÁ RỰC RỠ</span>
+      <span class="rb-star" aria-hidden="true">✦</span>
+    </div>
+
+    <!-- ACT 5: Champagne Bottle Pop & Twin Crystal Flutes -->
+    <section id="act-champagne" class="act-overlay" aria-label="Tiết mục 5: Khui sâm-panh chào 2027">
+      <svg id="champagne-svg" viewBox="0 0 260 230" fill="none">
+        <defs>
+          <linearGradient id="botGlass" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0%" stop-color="#0a2e2c" />
+            <stop offset="35%" stop-color="#19665c" />
+            <stop offset="70%" stop-color="#0d3d38" />
+            <stop offset="100%" stop-color="#061d1c" />
+          </linearGradient>
+          <linearGradient id="botFoil" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#fff4ca" />
+            <stop offset="50%" stop-color="#f2c96b" />
+            <stop offset="100%" stop-color="#a8791d" />
+          </linearGradient>
+          <linearGradient id="fluteLiquid" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="rgba(255,244,198,0.88)" />
+            <stop offset="100%" stop-color="rgba(242,196,86,0.58)" />
+          </linearGradient>
+        </defs>
+
+        <!-- Poppable cork wrapped in static outer + animated inner -->
+        <g transform="translate(130, 56)">
+          <g class="cork-anim">
+            <rect x="-10" y="-22" width="20" height="22" rx="4" fill="url(#botFoil)" stroke="#fff7d6" stroke-width="1" />
+            <line x1="-10" y1="-12" x2="10" y2="-12" stroke="#8a5e10" stroke-width="1" />
+          </g>
+        </g>
+
+        <!-- Champagne Bottle -->
+        <g>
+          <rect x="120" y="54" width="20" height="36" rx="3" fill="url(#botFoil)" />
+          <path d="M120 88 C118 106, 98 118, 98 140 L98 206 C98 214, 162 214, 162 206 L162 140 C162 118, 142 106, 140 88 Z" fill="url(#botGlass)" stroke="rgba(248,220,148,0.55)" stroke-width="1.3" />
+          <rect x="104" y="138" width="52" height="46" rx="5" fill="#0c1532" stroke="url(#botFoil)" stroke-width="1.4" />
+          <text x="130" y="156" text-anchor="middle" fill="#ffeeb8" font-family="Be Vietnam Pro, sans-serif" font-weight="600" font-size="8" letter-spacing="1.2">GALA</text>
+          <text x="130" y="174" text-anchor="middle" fill="#5ce8ff" font-family="Noto Serif, serif" font-weight="600" font-size="14" data-bind="year">2027</text>
+        </g>
+
+        <!-- Left Crystal Flute -->
+        <g transform="translate(56, 140) rotate(10)">
+          <g class="flute-l">
+            <path d="M-12 -32 L12 -32 L10 18 C8 28, -8 28, -10 18 Z" fill="rgba(92,232,255,0.12)" stroke="rgba(220,248,255,0.75)" stroke-width="1.4" />
+            <path d="M-10 -12 L10 -12 L9 17 C7 25, -7 25, -9 17 Z" fill="url(#fluteLiquid)" />
+            <line x1="0" y1="26" x2="0" y2="62" stroke="rgba(220,248,255,0.72)" stroke-width="2" />
+            <ellipse cx="0" cy="63" rx="14" ry="3.5" fill="none" stroke="rgba(220,248,255,0.72)" stroke-width="1.4" />
+            <circle cx="-3" cy="6" r="1.4" fill="#ffffff" />
+            <circle cx="3" cy="-4" r="1.2" fill="#fff7d6" />
+          </g>
+        </g>
+
+        <!-- Right Crystal Flute -->
+        <g transform="translate(204, 140) rotate(-10)">
+          <g class="flute-r">
+            <path d="M-12 -32 L12 -32 L10 18 C8 28, -8 28, -10 18 Z" fill="rgba(255,110,199,0.12)" stroke="rgba(220,248,255,0.75)" stroke-width="1.4" />
+            <path d="M-10 -12 L10 -12 L9 17 C7 25, -7 25, -9 17 Z" fill="url(#fluteLiquid)" />
+            <line x1="0" y1="26" x2="0" y2="62" stroke="rgba(220,248,255,0.72)" stroke-width="2" />
+            <ellipse cx="0" cy="63" rx="14" ry="3.5" fill="none" stroke="rgba(220,248,255,0.72)" stroke-width="1.4" />
+            <circle cx="3" cy="4" r="1.4" fill="#ffffff" />
+            <circle cx="-2" cy="-6" r="1.2" fill="#fff7d6" />
+          </g>
+        </g>
+      </svg>
+      <p id="champagne-status" class="act-sub-pill">Chuẩn bị khui sâm-panh chào 2027 🥂</p>
+    </section>
+
+    <!-- ACT 6: Neon-Gold Manifest 6-Card Grid -->
+    <section id="act-wheel" class="act-overlay" aria-label="Tiết mục 6: Vòng quay Manifest 2027">
+      <div id="manifest-grid" class="manifest-grid"></div>
+      <article id="manifest-result" class="manifest-result">
+        <div class="mr-badge">✨ FULL COMBO 2027</div>
+        <h3 class="mr-title">Đủ Đầy · Rực Rỡ · Bứt Phá</h3>
+        <p class="mr-sub">Chúc bạn sở hữu trọn vẹn cả 6 điều tuyệt vời này trong năm 2027!</p>
+      </article>
+    </section>
+
+    <!-- ACT 7: Meteor Shower Captions -->
+    <div id="caption-box" class="caption-box" aria-live="polite">
+      <div class="caption-pill">
+        <span class="cap-star" aria-hidden="true">✦</span>
+        <p id="caption-text" class="caption-text"></p>
+        <span class="cap-star" aria-hidden="true">✦</span>
+      </div>
+    </div>
+
+    <!-- ACT 8: VIP Holographic Boarding Pass 2026 -> 2027 (ZERO envelope/paper letter) -->
+    <section id="finale" class="finale" aria-label="Vé chuyến bay 2026 đến 2027">
+      <div id="pass-intro" class="pass-intro">
+        <div class="pass-seal-ring">
+          <div class="pass-seal-core">
+            <span>VIP</span>
+            <strong data-bind="year">2027</strong>
+          </div>
+        </div>
+        <p class="act-sub-pill">Đang cấp vé chuyến bay 2027...</p>
+      </div>
+
+      <article id="boarding-pass" class="boarding-pass">
+        <div class="pass-sheen-clip" aria-hidden="true"><div class="pass-sheen"></div></div>
+
+        <header class="pass-header">
+          <span class="pass-brand">2027 EXPRESS · VIP PASS</span>
+          <span class="pass-date-chip">01.01.<span data-bind="year">2027</span></span>
+        </header>
+
+        <div class="pass-route">
+          <div class="route-pt">
+            <span class="route-year old">2026</span>
+            <span class="route-label">NĂM CŨ</span>
+          </div>
+          <div class="route-track" aria-hidden="true">
+            <span class="route-line"></span>
+            <span class="route-plane">✈</span>
+            <span class="route-line"></span>
+          </div>
+          <div class="route-pt">
+            <span class="route-year new" data-bind="year">2027</span>
+            <span class="route-label">KHỞI ĐẦU MỚI</span>
+          </div>
+        </div>
+
+        <div class="pass-passenger-row">
+          <span class="meta-label">HÀNH KHÁCH</span>
+          <span id="pass-passenger" class="meta-passenger"></span>
+        </div>
+
+        <div class="pass-meta-grid">
+          <div class="meta-cell">
+            <span class="meta-label">HẠNG VÉ</span>
+            <span class="meta-val">Bình An &amp; Rực Rỡ</span>
+          </div>
+          <div class="meta-cell">
+            <span class="meta-label">GHẾ NGỒI</span>
+            <span class="meta-val">VIP · 01A</span>
+          </div>
+          <div class="meta-cell">
+            <span class="meta-label">HÀNH LÝ</span>
+            <span class="meta-val">Sức Khỏe · Tài Lộc</span>
+          </div>
+          <div class="meta-cell">
+            <span class="meta-label">KHỞI HÀNH</span>
+            <span class="meta-val">00:00 · 01/01/2027</span>
+          </div>
+        </div>
+
+        <div class="pass-perforation" aria-hidden="true">
+          <span class="notch left"></span>
+          <span class="perf-dash"></span>
+          <span class="notch right"></span>
+        </div>
+
+        <p id="pass-wish" class="pass-wish"></p>
+
+        <footer class="pass-footer">
+          <svg class="pass-barcode" viewBox="0 0 180 28" fill="none" aria-hidden="true">
+            <rect x="0" y="0" width="3" height="28" fill="#ffeeb8" />
+            <rect x="6" y="0" width="1.5" height="28" fill="#5ce8ff" />
+            <rect x="11" y="0" width="4" height="28" fill="#ffeeb8" />
+            <rect x="19" y="0" width="2" height="28" fill="#ffeeb8" />
+            <rect x="25" y="0" width="1.5" height="28" fill="#5ce8ff" />
+            <rect x="30" y="0" width="5" height="28" fill="#ffeeb8" />
+            <rect x="39" y="0" width="2" height="28" fill="#ff9ee0" />
+            <rect x="45" y="0" width="3.5" height="28" fill="#ffeeb8" />
+            <rect x="52" y="0" width="1.5" height="28" fill="#5ce8ff" />
+            <rect x="58" y="0" width="4" height="28" fill="#ffeeb8" />
+            <rect x="66" y="0" width="2" height="28" fill="#ffeeb8" />
+            <rect x="72" y="0" width="3" height="28" fill="#5ce8ff" />
+            <rect x="79" y="0" width="1.5" height="28" fill="#ffeeb8" />
+            <rect x="85" y="0" width="5" height="28" fill="#ffeeb8" />
+            <rect x="94" y="0" width="2" height="28" fill="#ff9ee0" />
+            <rect x="100" y="0" width="3.5" height="28" fill="#ffeeb8" />
+            <rect x="108" y="0" width="1.5" height="28" fill="#5ce8ff" />
+            <rect x="114" y="0" width="4.5" height="28" fill="#ffeeb8" />
+            <rect x="122" y="0" width="2" height="28" fill="#ffeeb8" />
+            <rect x="128" y="0" width="3" height="28" fill="#5ce8ff" />
+            <rect x="135" y="0" width="1.5" height="28" fill="#ffeeb8" />
+            <rect x="141" y="0" width="4" height="28" fill="#ffeeb8" />
+            <rect x="149" y="0" width="2" height="28" fill="#ff9ee0" />
+            <rect x="155" y="0" width="3.5" height="28" fill="#ffeeb8" />
+            <rect x="163" y="0" width="1.5" height="28" fill="#5ce8ff" />
+            <rect x="169" y="0" width="4" height="28" fill="#ffeeb8" />
+            <rect x="176" y="0" width="3" height="28" fill="#5ce8ff" />
+          </svg>
+          <span id="pass-signature" class="pass-signature"></span>
+        </footer>
+      </article>
+    </section>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
