@@ -73,6 +73,9 @@ class GalaAudio {
     this.enabled = true;
     this.noise = null;
     this.bgmTimer = null;
+    this.bgmAudio = null;
+    this.bgmActive = false;
+    this.bgmFallback = false;
     this.step = 0;
     // Modern chill synth-arp progression (C#m -> A -> E -> B feel, crisp & uplifting)
     this.arp = [
@@ -101,19 +104,67 @@ class GalaAudio {
     if (this.ctx.state === 'suspended') this.ctx.resume().catch(() => {});
   }
 
+  initBgmAudio() {
+    if (this.bgmAudio) return this.bgmAudio;
+    const a = new Audio('bgm.m4a');
+    a.loop = true;
+    a.preload = 'auto';
+    a.volume = 0.74;
+    a.muted = !this.enabled;
+    a.addEventListener('error', () => {
+      if (!this.bgmFallback) {
+        this.bgmFallback = true;
+        if (this.bgmActive && !this.bgmTimer) {
+          this.tickBGM();
+          this.bgmTimer = setInterval(() => { if (!document.hidden) this.tickBGM(); }, 255);
+        }
+      }
+    });
+    document.addEventListener('visibilitychange', () => {
+      if (!this.bgmAudio || this.bgmFallback) return;
+      if (document.hidden) this.bgmAudio.pause();
+      else if (this.bgmActive && this.enabled) this.bgmAudio.play().catch(() => {});
+    });
+    this.bgmAudio = a;
+    return a;
+  }
+
   setEnabled(val) {
     this.enabled = val;
     if (this.master && this.ctx) this.master.gain.setTargetAtTime(val ? 0.85 : 0, this.ctx.currentTime, 0.06);
+    if (this.bgmAudio) {
+      this.bgmAudio.muted = !val;
+      if (val && this.bgmActive && !this.bgmFallback && this.bgmAudio.paused) {
+        this.bgmAudio.play().catch(() => {});
+      }
+    }
   }
 
-  startBGM() {
-    if (this.bgmTimer) return;
+  startBGM(restart = false) {
+    this.bgmActive = true;
     this.unlock();
+    if (!this.bgmFallback) {
+      const a = this.initBgmAudio();
+      a.muted = !this.enabled;
+      if (restart) {
+        try { a.currentTime = 0; } catch {}
+      }
+      if (a.paused) a.play().catch(() => {});
+      return;
+    }
+    if (this.bgmTimer) return;
     this.tickBGM();
     this.bgmTimer = setInterval(() => { if (!document.hidden) this.tickBGM(); }, 255);
   }
 
-  stopBGM() { if (this.bgmTimer) { clearInterval(this.bgmTimer); this.bgmTimer = null; } }
+  stopBGM() {
+    this.bgmActive = false;
+    if (this.bgmAudio) {
+      this.bgmAudio.pause();
+      try { this.bgmAudio.currentTime = 0; } catch {}
+    }
+    if (this.bgmTimer) { clearInterval(this.bgmTimer); this.bgmTimer = null; }
+  }
 
   tickBGM() {
     if (!this.ctx || this.ctx.state !== 'running') return;
@@ -1242,7 +1293,7 @@ function startShow() {
   clearTimers();
   stopAutoFW();
   audio.unlock();
-  if (soundOn) audio.startBGM();
+  audio.startBGM(true);
 
   document.body.classList.add('playing');
   preroll.classList.add('hidden');
